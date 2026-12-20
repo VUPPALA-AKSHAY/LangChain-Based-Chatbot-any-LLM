@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- The Folio study-notebook page: chat composer and message feed. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A conversational study notebook with a visible six-turn working memory.">
+  <meta name="color-scheme" content="light dark">
+  <title>Folio | Study notebook</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("folio.theme") || "light";
+        document.documentElement.classList.toggle("dark", saved === "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="chat.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="rail" aria-label="Workspace">
+      <div class="rail-top">
+        <div class="logo" aria-label="Folio">
+          <span class="logo-mark" aria-hidden="true">F</span>
+          <span class="logo-name">folio</span>
+        </div>
+        <button class="rail-icon" id="new-chat" type="button" title="Reset chat" aria-label="Reset chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="rail-section-label">Notebook</div>
+      <div class="rail-item active">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Conversation</span>
+        <span class="rail-dot" aria-hidden="true"></span>
+      </div>
+      <div class="rail-spacer"></div>
+      <div class="rail-bottom">
+        <div class="rail-user">
+          <span class="avatar" aria-hidden="true">S</span>
+          <span class="rail-user-copy"><strong>Study session</strong></span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="chat">
+      <header class="chat-head">
+        <div class="chat-title">
+          <h1>Conversation</h1>
+          <span class="chat-subtitle">Your study partner · remembers the last 6 turns</span>
+        </div>
+        <div class="head-actions">
+          <button id="theme-toggle" class="text-button" type="button" aria-label="Switch color theme">White mode</button>
+          <button id="clear" class="text-button" disabled>Reset chat</button>
+        </div>
+      </header>
+
+      <div id="feed" role="log" aria-label="Chat messages" aria-live="polite">
+        <section id="welcome">
+          <h2>What are we studying?</h2>
+          <p>Ask a question or pick a starting point below. Folio keeps the last six turns in mind.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Remember that my project is called Juniper.">
+              <span class="suggestion-label">Try a memory exercise</span>
+              <span class="suggestion-prompt">"Remember that my project is called Juniper."</span>
+            </button>
+            <button class="suggestion" data-prompt="Explain a LangChain prompt template.">
+              <span class="suggestion-label">Explore prompt templates</span>
+              <span class="suggestion-prompt">"Explain a LangChain prompt template."</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <form class="composer">
+        <div class="composer-box">
+          <textarea id="question" rows="1" maxlength="4000" placeholder="Message Folio…" required></textarea>
+          <div class="composer-bar">
+            <span class="composer-hint"><kbd>↵</kbd> send <kbd>⇧↵</kbd> new line <span class="char-count" id="char-count">0/4000</span></span>
+            <button id="send" type="submit" aria-label="Send message">
+              <span>Send</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+            </button>
+          </div>
+        </div>
+      </form>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+</body>
+</html>
